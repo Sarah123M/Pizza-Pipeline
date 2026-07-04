@@ -1,0 +1,17 @@
+{
+  "name": "Bronze_Sales_Csv",
+  "properties": {
+    "type": "DelimitedText",
+    "linkedServiceName": { "referenceName": "AdlsGen2", "type": "LinkedServiceReference" },
+    "parameters": { "dt": { "type": "string" } },
+    "typeProperties": {
+      "location": {
+        "type": "AzureBlobFSLocation",
+        "fileSystem": "lakehouse",
+        "folderPath": "@concat('bronze/sales/dt=', dataset().dt)"
+      },
+      "columnDelimiter": ",",
+      "firstRowAsHeader": true
+    }
+  }
+}

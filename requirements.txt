@@ -1,0 +1,12 @@
+# Transform + quality (the code that remains after moving ingestion to ADF)
+pandas>=2.0
+pyarrow>=14.0
+PyYAML>=6.0
+great-expectations>=0.18
+
+# Orchestration
+apache-airflow>=2.8
+apache-airflow-providers-microsoft-azure>=9.0    # AzureDataFactoryRunPipelineOperator
+
+# Testing
+pytest>=8.0

@@ -1,0 +1,10 @@
+{
+  "name": "AdlsGen2",
+  "properties": {
+    "type": "AzureBlobFS",
+    "description": "Lakehouse storage. Auth via ADF managed identity (no keys).",
+    "typeProperties": {
+      "url": "https://sproutslakehouse.dfs.core.windows.net"
+    }
+  }
+}

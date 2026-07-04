@@ -1,0 +1,34 @@
+{
+  "name": "pl_ingest_sales",
+  "properties": {
+    "description": "Copy ALL sales CSVs for the date into Bronze. Wildcard globs every file (row count != file count).",
+    "parameters": { "runDate": { "type": "string" } },
+    "activities": [
+      {
+        "name": "CopySalesToBronze",
+        "type": "Copy",
+        "policy": { "timeout": "0.01:00:00", "retry": 2, "retryIntervalInSeconds": 30 },
+        "typeProperties": {
+          "source": {
+            "type": "DelimitedTextSource",
+            "storeSettings": {
+              "type": "AzureBlobFSReadSettings",
+              "recursive": true,
+              "wildcardFolderPath": "@concat('raw/sales/dt=', pipeline().parameters.runDate)",
+              "wildcardFileName": "*.csv"
+            }
+          },
+          "sink": {
+            "type": "DelimitedTextSink",
+            "storeSettings": { "type": "AzureBlobFSWriteSettings", "copyBehavior": "PreserveHierarchy" }
+          }
+        },
+        "inputs": [ { "referenceName": "Sales_Csv", "type": "DatasetReference" } ],
+        "outputs": [
+          { "referenceName": "Bronze_Sales_Csv", "type": "DatasetReference",
+            "parameters": { "dt": "@pipeline().parameters.runDate" } }
+        ]
+      }
+    ]
+  }
+}

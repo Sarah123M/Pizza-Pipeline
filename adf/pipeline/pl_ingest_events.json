@@ -1,0 +1,39 @@
+{
+  "name": "pl_ingest_events",
+  "properties": {
+    "description": "Ingest sports events from the REST API into Bronze. Pagination + auth handled by ADF (no code).",
+    "parameters": {
+      "runDate": { "type": "string" },
+      "dateFrom": { "type": "string" },
+      "dateTo": { "type": "string" }
+    },
+    "activities": [
+      {
+        "name": "CopyEventsToBronze",
+        "type": "Copy",
+        "policy": { "timeout": "0.01:00:00", "retry": 3, "retryIntervalInSeconds": 30 },
+        "typeProperties": {
+          "source": {
+            "type": "RestSource",
+            "httpRequestTimeout": "00:01:40",
+            "requestInterval": "00:00:01",
+            "paginationRules": { "AbsoluteUrl": "$.next_cursor" }
+          },
+          "sink": {
+            "type": "JsonSink",
+            "storeSettings": { "type": "AzureBlobFSWriteSettings" },
+            "formatSettings": { "type": "JsonWriteSettings" }
+          }
+        },
+        "inputs": [
+          { "referenceName": "SportsApi_Events", "type": "DatasetReference",
+            "parameters": { "dateFrom": "@pipeline().parameters.dateFrom", "dateTo": "@pipeline().parameters.dateTo" } }
+        ],
+        "outputs": [
+          { "referenceName": "Bronze_Events_Json", "type": "DatasetReference",
+            "parameters": { "dt": "@pipeline().parameters.runDate" } }
+        ]
+      }
+    ]
+  }
+}

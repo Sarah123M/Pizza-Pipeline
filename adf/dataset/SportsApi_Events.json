@@ -1,0 +1,11 @@
+{
+  "name": "SportsApi_Events",
+  "properties": {
+    "type": "RestResource",
+    "linkedServiceName": { "referenceName": "SportsApi_Rest", "type": "LinkedServiceReference" },
+    "parameters": { "dateFrom": { "type": "string" }, "dateTo": { "type": "string" } },
+    "typeProperties": {
+      "relativeUrl": "@concat('/events?limit=200&from=', dataset().dateFrom, '&to=', dataset().dateTo)"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+# pipeline_config.yaml
+# Single source of truth for the transform + quality stages.
+# Ingestion parameters (URLs, pagination, auth) live in the ADF artifacts under /adf.
+
+region: uksouth                         # UK/EU residency for GDPR
+
+storage:
+  account: sproutslakehouse
+  file_system: lakehouse
+  zones:
+    landing: raw/sales                  # where the e-commerce export drops CSVs
+    bronze: bronze
+    silver: silver
+    gold: gold
+
+adf:
+  factory_name: sprouts-adf
+  resource_group: sprouts-rg
+  pipelines:
+    events: pl_ingest_events            # REST source  -> Bronze
+    sales: pl_ingest_sales              # wildcard CSV -> Bronze
+
+# PII classification — applied by the Silver transform (drop or hash).
+pii:
+  drop:  [customer_name, email, phone, card_number, billing_address]
+  hash:  [customer_id, loyalty_id]      # pseudonymised, kept only for dedup
+  hash_salt_secret_name: pii-hash-salt
+
+# Data-quality thresholds — enforced by the fail-fast gate before publish.
+quality:
+  max_null_rate: 0.02
+  min_rows_gold: 1
+  amount_min: 0

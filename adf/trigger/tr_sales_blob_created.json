@@ -1,0 +1,14 @@
+{
+  "name": "tr_sales_blob_created",
+  "properties": {
+    "description": "Storage event: fires when a sales CSV lands (5-8 AM). An Event Grid subscription forwards this to a Function that triggers the Airflow DAG, so Airflow stays the single orchestrator.",
+    "type": "BlobEventsTrigger",
+    "typeProperties": {
+      "blobPathBeginsWith": "/lakehouse/blobs/raw/sales/",
+      "blobPathEndsWith": ".csv",
+      "ignoreEmptyBlobs": true,
+      "events": [ "Microsoft.Storage.BlobCreated" ],
+      "scope": "/subscriptions/<sub-id>/resourceGroups/sprouts-rg/providers/Microsoft.Storage/storageAccounts/sproutslakehouse"
+    }
+  }
+}

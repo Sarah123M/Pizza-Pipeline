@@ -1,0 +1,18 @@
+{
+  "name": "Sales_Csv",
+  "properties": {
+    "type": "DelimitedText",
+    "linkedServiceName": { "referenceName": "AdlsGen2", "type": "LinkedServiceReference" },
+    "typeProperties": {
+      "location": {
+        "type": "AzureBlobFSLocation",
+        "fileSystem": "lakehouse",
+        "folderPath": "raw/sales"
+      },
+      "columnDelimiter": ",",
+      "escapeChar": "\\",
+      "quoteChar": "\"",
+      "firstRowAsHeader": true
+    }
+  }
+}

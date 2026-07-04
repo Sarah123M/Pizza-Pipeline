@@ -1,0 +1,15 @@
+{
+  "name": "Bronze_Events_Json",
+  "properties": {
+    "type": "Json",
+    "linkedServiceName": { "referenceName": "AdlsGen2", "type": "LinkedServiceReference" },
+    "parameters": { "dt": { "type": "string" } },
+    "typeProperties": {
+      "location": {
+        "type": "AzureBlobFSLocation",
+        "fileSystem": "lakehouse",
+        "folderPath": "@concat('bronze/events/dt=', dataset().dt)"
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "SportsApi_Rest",
+  "properties": {
+    "type": "RestService",
+    "description": "Sports events API. API key resolved from Key Vault at runtime.",
+    "typeProperties": {
+      "url": "https://api.sportsdata.example/v3",
+      "enableServerCertificateValidation": true,
+      "authenticationType": "Anonymous",
+      "authHeaders": {
+        "Authorization": {
+          "type": "AzureKeyVaultSecret",
+          "store": { "referenceName": "KeyVault", "type": "LinkedServiceReference" },
+          "secretName": "sports-events-api-key"
+        }
+      }
+    }
+  }
+}
